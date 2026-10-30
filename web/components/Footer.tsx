@@ -65,9 +65,9 @@ export default function Footer () {
             </div>
             <div className="copyrights">
                 <p className="copyright site-body">© KnowEscape Consulting {year}. All Rights Reserved</p>
-                <Link href='https://rhulanikgosimogotsi.vercel.app' className="developer site-body" target="blank">
+                <Link href='https://ethernode.tech' className="developer site-body" target="blank">
                     Designed and Developed by  
-                    <span> Ethernode Tech</span>
+                    <span> Ethernode Technology</span>
                 </Link>
                 <ul className="social-links">
                     <Link href="https://www.facebook.com/profile.php?id=61565728498754" target="blank">
