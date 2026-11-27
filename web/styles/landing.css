@@ -16,22 +16,21 @@ header#landing .header-marquee span {
 }
 
 header#landing .header-backdrop {
-    left: 50%;
-    bottom: -10vh;
-    width: 80vw;
-    height: 50vh;
-    opacity: 30%;
+    left: 0;
+    bottom: 0;
     z-index: -1;
-    overflow: hidden;
+    opacity: 40%;
+    width: 100vw;
+    height: 80vh;
+    /* overflow: hidden; */
     position: absolute;
     pointer-events: none;
-    transform: translateX(-50%);
 }
 
-header#landing .header-backdrop img {
+header#landing .header-backdrop svg {
     width: 100%;
     height: auto;
-    object-fit: contain;
+    object-position: bottom;
 }
 
 header#landing .content {

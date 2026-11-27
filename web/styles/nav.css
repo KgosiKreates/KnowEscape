@@ -10,12 +10,13 @@ nav {
 }
 
 .glow {
-    top: -80vh;
+    top: -90vh;
     left: 50%;
     z-index: -2;
     width: 50vw;
     height: 50vw;
     opacity: 50%;
+    display: none;
     border-radius: 50%;
     position: absolute;
     filter: blur(5rem);
