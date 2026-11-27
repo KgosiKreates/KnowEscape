@@ -8,7 +8,7 @@ import { ArrowRight, BookOpenCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { getApiError, LEARN_API_URL, saveSession } from "@/lib/lms-api"
+import { getApiError, LEARN_API_URL, saveSession } from "@/util/lms-api"
 
 export default function LoginForm() {
   const router = useRouter()

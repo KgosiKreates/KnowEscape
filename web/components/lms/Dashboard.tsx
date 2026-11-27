@@ -18,7 +18,7 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { LEARN_API_URL } from "@/lib/lms-api"
+import { LEARN_API_URL } from "@/util/lms-api"
 
 type Learner = {
   email: string
