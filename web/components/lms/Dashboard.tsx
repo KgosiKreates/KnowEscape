@@ -25,11 +25,20 @@ type Learner = {
   first_name: string
   last_name: string
   roles: string[]
-  learner_profile: {
-    nationality_code: string
-    home_language_code: string
-    province_code: string
-  } | null
+  display_first_name: string
+  profile_picture: string | null
+}
+
+function LearnerAvatar({ learner, className }: { learner: Learner; className: string }) {
+  const initials = `${learner.first_name.charAt(0)}${learner.last_name.charAt(0)}`.toUpperCase() || "L"
+
+  return (
+    <span className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-[#303030] text-xs font-semibold text-[#ff9b4a] ${className}`}>
+      {learner.profile_picture ? (
+        <img src={learner.profile_picture} alt={`${learner.display_first_name || "Learner"} profile`} referrerPolicy="no-referrer" className="size-full object-cover" />
+      ) : initials}
+    </span>
+  )
 }
 
 export default function Dashboard() {
@@ -45,12 +54,22 @@ export default function Dashboard() {
       return
     }
 
-    fetch(`${LEARN_API_URL}/me/`, {
-      headers: { Authorization: `Bearer ${access}` },
-    })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Your session has expired.")
-        setLearner(await response.json())
+    const headers = { Authorization: `Bearer ${access}` }
+    Promise.all([
+      fetch(`${LEARN_API_URL}/me/`, { headers }),
+      fetch(`${LEARN_API_URL}/me/summary/`, { headers }),
+    ])
+      .then(async ([accountResponse, summaryResponse]) => {
+        if (!accountResponse.ok || !summaryResponse.ok) throw new Error("Your session has expired.")
+        const [account, summary] = await Promise.all([accountResponse.json(), summaryResponse.json()])
+        setLearner({
+          email: account.email,
+          first_name: account.first_name,
+          last_name: account.last_name,
+          roles: account.roles,
+          display_first_name: summary.first_name,
+          profile_picture: summary.profile_picture,
+        })
       })
       .catch(() => {
         sessionStorage.removeItem("knowescape.access")
@@ -70,7 +89,7 @@ export default function Dashboard() {
     return <main className="lms-dashboard grid h-full min-h-0 place-items-center overflow-hidden px-5 text-sm text-neutral-400">Loading your learner account…</main>
   }
 
-  const initials = `${learner.first_name.charAt(0)}${learner.last_name.charAt(0)}`.toUpperCase()
+  const displayName = learner.display_first_name || "there"
 
   return (
     <div className="lms-dashboard flex h-full min-h-0 overflow-hidden bg-[#1e1e1e] text-neutral-100">
@@ -99,7 +118,7 @@ export default function Dashboard() {
             <CircleHelp size={15} /> Knowescape Consulting
           </Link>
           <div className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.025] p-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#303030] text-xs font-semibold text-[#ff9b4a]">{initials}</span>
+            <LearnerAvatar learner={learner} className="size-9" />
             <span className="min-w-0 flex-1"><span className="block truncate text-xs font-medium text-neutral-200">{learner.first_name} {learner.last_name}</span><span className="block truncate text-[0.68rem] text-neutral-500">{learner.email}</span></span>
             <GraduationCap size={16} className="shrink-0 text-neutral-600" />
           </div>
@@ -120,7 +139,7 @@ export default function Dashboard() {
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-neutral-500 sm:inline">Learner workspace</span>
-            <span className="grid size-8 place-items-center rounded-full border border-white/10 bg-[#292929] text-[0.68rem] font-semibold text-[#ff9b4a]">{initials}</span>
+            <LearnerAvatar learner={learner} className="size-8 border border-white/10 text-[0.68rem]" />
             <Button variant="outline" size="sm" onClick={signOut} className="border-white/10 bg-transparent text-neutral-300 hover:bg-white/5 hover:text-white"><LogOut size={15} /><span className="hidden sm:inline">Sign out</span></Button>
           </div>
         </header>
@@ -129,7 +148,7 @@ export default function Dashboard() {
           <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-medium text-neutral-500">Your learning workspace</p>
-              <h1 className="mt-2 text-3xl tracking-tight text-white sm:text-[2.15rem]">Welcome back, {learner.first_name}</h1>
+              <h1 className="mt-2 text-3xl tracking-tight text-white sm:text-[2.15rem]">Welcome back, <span className="text-[#ff9b4a]">{displayName}</span></h1>
               <p className="mt-2 text-sm text-neutral-500">Pick up where you left off or check your learner account.</p>
             </div>
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/15 bg-emerald-400/[0.06] px-3 py-1.5 text-xs text-emerald-300/90">

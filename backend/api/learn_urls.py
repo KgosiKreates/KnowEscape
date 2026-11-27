@@ -6,6 +6,7 @@ from accounts.views import (
     CurrentAccountView,
     EmailTokenObtainPairView,
     LearnerRegistrationView,
+    LearnerSummaryView,
     ThrottledTokenRefreshView,
 )
 
@@ -16,4 +17,5 @@ urlpatterns = [
     path("login/", EmailTokenObtainPairView.as_view(), name="login"),
     path("token/refresh/", ThrottledTokenRefreshView.as_view(), name="token-refresh"),
     path("me/", CurrentAccountView.as_view(), name="current-account"),
+    path("me/summary/", LearnerSummaryView.as_view(), name="current-account-summary"),
 ]

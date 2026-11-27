@@ -233,6 +233,11 @@ class LearnerProfile(models.Model):
     # Learner identity
     last_name = models.CharField(max_length=150)
     first_name = models.CharField(max_length=150)
+    profile_picture = models.URLField(
+        max_length=500,
+        blank=True,
+        help_text="Optional URL for the learner's profile picture.",
+    )
     middle_name = models.CharField(
         max_length=150,
         blank=True,

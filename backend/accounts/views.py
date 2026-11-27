@@ -53,3 +53,21 @@ class CurrentAccountView(APIView):
 
     def get(self, request):
         return Response(AccountSerializer(request.user).data)
+
+
+class LearnerSummaryView(APIView):
+    """Return only the signed-in user's display name and optional avatar URL."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        profile = getattr(request.user, "learner_profile", None)
+        first_name = profile.first_name if profile else request.user.first_name
+        last_name = profile.last_name if profile else request.user.last_name
+        profile_picture = profile.profile_picture if profile and profile.profile_picture else None
+        return Response(
+            {
+                "first_name": first_name,
+                "profile_picture": profile_picture,
+            }
+        )
