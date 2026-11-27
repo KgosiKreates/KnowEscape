@@ -169,6 +169,7 @@ export default function Nav () {
                 </div>
 
                 <Link className="nav-link" href="/contact" onClick={closeMenu}>Contact</Link>
+                <Link className="nav-link" href="/learn/login" onClick={closeMenu}>Learner portal</Link>
             </div>
             <button
                 className="mobile-menu-toggle"
